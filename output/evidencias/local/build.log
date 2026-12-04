@@ -1,0 +1,23 @@
+
+> album-angular-integracion@1.0.0 build
+> npm run build --prefix api && npm run build --prefix web
+
+
+> album-api@0.0.1 build
+> nest build
+
+
+> web@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-VSGHZPFO.js    | main          | 354.91 kB |                91.33 kB
+styles-AOSG2DL4.css | styles        | 758 bytes |               758 bytes
+
+                    | Initial total | 355.67 kB |                92.09 kB
+
+Application bundle generation complete. [13.161 seconds] - 2026-12-04T19:50:07.609Z
+
+Output location: D:\Workspace\UEES\Semestres\8VO SEMESTRE O2 26\desarrollo-web\Parcial2\album-angular-integracion\web\dist\web

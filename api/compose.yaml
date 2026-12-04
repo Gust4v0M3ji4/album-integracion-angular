@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: album-angular-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: album
+      POSTGRES_USER: album_user
+      POSTGRES_PASSWORD: album_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - album-angular-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U album_user -d album"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  album-angular-data:

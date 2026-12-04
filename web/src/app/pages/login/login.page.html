@@ -1,0 +1,14 @@
+<section class="auth-layout">
+  <div class="auth-visual"><div class="visual-caption"><span class="caption-number">01 / 04</span><p>El mundo cambia cuando<br />aprendes a mirarlo.</p><span class="caption-source">FOLIO PHOTO JOURNAL</span></div></div>
+  <div class="auth-content"><div class="auth-card">
+    <p class="eyebrow">QUÉ BUENO VERTE</p><h1>Vuelve a tu<br /><em>colección.</em></h1><p class="auth-lead">Ingresa para compartir imágenes y continuar donde lo dejaste.</p>
+    <form (ngSubmit)="ingresar()">
+      <label>Correo electrónico<input type="email" name="email" [(ngModel)]="email" placeholder="tu@correo.com" autocomplete="email" required /></label>
+      <label>Contraseña<input type="password" name="password" [(ngModel)]="password" placeholder="Al menos 8 caracteres" autocomplete="current-password" required minlength="8" /></label>
+      @if (error) { <div class="auth-error" role="alert">{{ error }}</div> }
+      <button class="auth-submit" type="submit" [disabled]="loading">{{ loading ? 'Ingresando…' : 'Ingresar a Folio' }} <span>↗</span></button>
+    </form>
+    <p class="auth-switch">¿Primera vez aquí? <a routerLink="/registro">Crea una cuenta</a></p>
+    <p class="demo-hint">Demo admin: <code>admin&#64;album.com</code> / <code>Admin12345</code></p>
+  </div></div>
+</section>

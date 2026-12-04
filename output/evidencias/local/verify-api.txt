@@ -1,0 +1,12 @@
+OK  health API — HTTP 200, service=album-api
+OK  Swagger disponible — GET /docs HTTP 200
+OK  CORS para Angular — HTTP 200, Access-Control-Allow-Origin=http://localhost:4200
+OK  paginación de fotos — elementos=5, total=20, página=1
+OK  login administrador — HTTP 200, JWT recibido
+OK  bloqueo sin token — POST /fotos HTTP 401
+OK  validación DTO — datos inválidos HTTP 400
+OK  crear foto autenticado — HTTP 201, id=22, autor=admin@album.com
+OK  actualizar calificación — HTTP 200, calificación=4.9
+OK  registro sin privilegios — HTTP 201, rol=usuario
+OK  rol admin requerido para borrar — DELETE con usuario normal HTTP 403
+OK  eliminación admin con 204 — DELETE con admin HTTP 204

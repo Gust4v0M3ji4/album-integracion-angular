@@ -1,0 +1,11 @@
+   tabla   | filas
+-----------+-------
+ fotos     |    20
+ etiquetas |     6
+ usuarios  |     1
+(3 rows)
+
+ fotos_etiquetas
+-----------------
+              20
+(1 row)

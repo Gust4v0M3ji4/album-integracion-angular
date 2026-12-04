@@ -1,0 +1,14 @@
+<section class="auth-layout">
+  <div class="auth-visual register-visual"><div class="visual-caption"><span class="caption-number">02 / 04</span><p>Cada mirada merece<br />un lugar donde quedarse.</p><span class="caption-source">FOLIO PHOTO JOURNAL</span></div></div>
+  <div class="auth-content"><div class="auth-card">
+    <p class="eyebrow">EMPIEZA A COLECCIONAR</p><h1>Tu mirada<br /><em>también cuenta.</em></h1><p class="auth-lead">Crea tu perfil y agrega historias a este álbum colectivo.</p>
+    <form (ngSubmit)="crearCuenta()">
+      <label>Nombre<input name="nombre" [(ngModel)]="nombre" placeholder="Cómo te llamas" autocomplete="name" required minlength="2" maxlength="80" /></label>
+      <label>Correo electrónico<input type="email" name="email" [(ngModel)]="email" placeholder="tu@correo.com" autocomplete="email" required /></label>
+      <label>Contraseña<input type="password" name="password" [(ngModel)]="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required minlength="8" maxlength="72" /></label>
+      @if (error) { <div class="auth-error" role="alert">{{ error }}</div> }
+      <button class="auth-submit" type="submit" [disabled]="loading">{{ loading ? 'Creando cuenta…' : 'Crear mi cuenta' }} <span>↗</span></button>
+    </form>
+    <p class="auth-switch">¿Ya tienes cuenta? <a routerLink="/login">Ingresar</a></p>
+  </div></div>
+</section>

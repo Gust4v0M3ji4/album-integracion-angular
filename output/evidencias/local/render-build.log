@@ -1,0 +1,16 @@
+
+> web@0.0.0 build:render
+> node scripts/write-runtime-config.mjs && ng build --configuration production
+
+Angular build configured for https://album-api.example.com/api
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-VSGHZPFO.js    | main          | 354.91 kB |                91.33 kB
+styles-AOSG2DL4.css | styles        | 758 bytes |               758 bytes
+
+                    | Initial total | 355.67 kB |                92.09 kB
+
+Application bundle generation complete. [9.883 seconds] - 2026-12-04T19:59:03.171Z
+
+Output location: D:\Workspace\UEES\Semestres\8VO SEMESTRE O2 26\desarrollo-web\Parcial2\album-angular-integracion\web\dist\web

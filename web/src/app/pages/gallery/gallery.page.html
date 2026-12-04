@@ -1,0 +1,54 @@
+<section class="gallery-page">
+  <div class="hero-row">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> UN ÁLBUM ABIERTO</p>
+      <h1>Imágenes que<br /><em>se quedan.</em></h1>
+      <p class="hero-copy">Una colección compartida de lugares, momentos y pequeñas historias.</p>
+    </div>
+    <div class="hero-note"><span class="note-mark">✳</span><span>Explora a tu ritmo.<br />Guarda aquí lo que viste.</span></div>
+  </div>
+
+  <div class="gallery-toolbar">
+    <div><p class="section-kicker">COLECCIÓN</p><h2>Galería <span class="count">{{ total() }} fotos</span></h2></div>
+    <form class="filters" (ngSubmit)="buscar()">
+      <label class="search-field"><span aria-hidden="true">⌕</span><input name="q" [(ngModel)]="q" placeholder="Buscar una foto" /></label>
+      <label class="search-field tag-field"><span aria-hidden="true">#</span><input name="etiqueta" [(ngModel)]="etiqueta" placeholder="Etiqueta" /></label>
+      <select name="orden" [(ngModel)]="orden" aria-label="Ordenar por calificación"><option value="desc">Mejor valoradas</option><option value="asc">Menor calificación</option></select>
+      <button type="submit" class="filter-button">Buscar</button>
+    </form>
+  </div>
+
+  @if (error()) { <div class="alert alert-warning border-0 rounded-4" role="alert">{{ error() }}</div> }
+  @if (loading()) {
+    <div class="loading-state"><span class="spinner-border spinner-border-sm"></span> Cargando la colección…</div>
+  } @else if (fotos().length === 0) {
+    <div class="empty-state"><span>✳</span><h3>Aún no hay fotos con esos filtros</h3><p>Prueba otra búsqueda o vuelve a la colección completa.</p><button type="button" class="filter-button" (click)="q=''; etiqueta=''; buscar()">Limpiar filtros</button></div>
+  } @else {
+    <div class="photo-grid">
+      @for (foto of fotos(); track foto.id; let i = $index) {
+        <article class="photo-card" [class.feature-card]="i === 0 && page() === 1">
+          <div class="photo-image-wrap">
+            <img [src]="foto.ruta" [alt]="foto.titulo" loading="lazy" />
+            <span class="rating-badge">★ {{ foto.calificacion | number:'1.1-1' }}</span>
+          </div>
+          <div class="photo-info">
+            <div class="photo-heading"><div><p class="photo-author">{{ foto.autor?.nombre ?? 'Folio community' }}</p><h3>{{ foto.titulo }}</h3></div><span class="photo-id">{{ (page() - 1) * limit + i + 1 | number:'2.0' }}</span></div>
+            @if (foto.descripcion) { <p class="photo-description">{{ foto.descripcion }}</p> }
+            <div class="tag-list">@for (tag of foto.etiquetas; track tag.id) { <button type="button" class="tag" (click)="etiqueta=tag.texto; buscar()">#{{ tag.texto }}</button> }</div>
+            @if (auth.authenticated() && (puedeEditar(foto) || auth.isAdmin())) {
+              <div class="photo-actions">
+                @if (puedeEditar(foto)) {
+                  <label class="rating-edit">Tu nota <input type="number" min="0" max="5" step="0.1" [name]="'rating-' + foto.id" [ngModel]="ratings[foto.id] ?? foto.calificacion" (ngModelChange)="ratings[foto.id] = $event" /></label>
+                  <button class="small-action" type="button" (click)="actualizar(foto)">Guardar</button>
+                }
+                @if (auth.isAdmin()) { <button class="small-action delete-action" type="button" (click)="eliminar(foto)">Eliminar</button> }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <div class="pagination-row"><span>Mostrando {{ (page() - 1) * limit + 1 }}–{{ (page() - 1) * limit + fotos().length }} de {{ total() }}</span><div><button type="button" (click)="cambiarPagina(-1)" [disabled]="page() <= 1">← Anterior</button><span class="page-label">{{ page() }} / {{ totalPaginas }}</span><button type="button" (click)="cambiarPagina(1)" [disabled]="page() >= totalPaginas">Siguiente →</button></div></div>
+  }
+  @if (!auth.authenticated()) { <div class="contribute-cta"><span class="cta-icon">✳</span><div><h3>¿Tienes una historia para compartir?</h3><p>Inicia sesión para sumar una foto a la colección.</p></div><a routerLink="/login">Participar <span>↗</span></a></div> }
+</section>

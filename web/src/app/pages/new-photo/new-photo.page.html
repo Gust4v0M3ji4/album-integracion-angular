@@ -1,0 +1,15 @@
+<section class="new-photo-page">
+  <a class="back-link" routerLink="/">← Volver a la galería</a>
+  <div class="form-layout">
+    <div class="form-intro"><p class="eyebrow">SUMA AL ÁLBUM</p><h1>Una imagen.<br /><em>Una historia.</em></h1><p>Comparte un momento con la colección. Puedes volver y editar la calificación después.</p><div class="form-note"><span>✳</span> La imagen debe estar disponible mediante una URL pública.</div></div>
+    <form class="photo-form" (ngSubmit)="guardar()">
+      <div class="form-heading"><span>01 — DETALLES</span><h2>Cuéntanos sobre tu foto</h2></div>
+      <label>Título<input name="titulo" [(ngModel)]="titulo" placeholder="Ej. Una tarde en el malecón" required maxlength="100" /></label>
+      <label>URL de la imagen<input name="ruta" [(ngModel)]="ruta" type="url" placeholder="https://…" required /></label>
+      <label>Descripción <span class="optional">OPCIONAL</span><textarea name="descripcion" [(ngModel)]="descripcion" rows="3" placeholder="¿Qué estaba pasando en ese momento?"></textarea></label>
+      <div class="form-two-col"><label>Calificación<input name="calificacion" [(ngModel)]="calificacion" type="number" min="0" max="5" step="0.1" required /></label><label>Etiquetas <span class="optional">SEPARADAS POR COMA</span><input name="tags" [(ngModel)]="tags" placeholder="playa, luz, viaje" /></label></div>
+      @if (error) { <div class="auth-error" role="alert">{{ error }}</div> }
+      <button class="auth-submit" type="submit" [disabled]="loading">{{ loading ? 'Guardando…' : 'Publicar en la galería' }} <span>↗</span></button>
+    </form>
+  </div>
+</section>

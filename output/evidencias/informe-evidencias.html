@@ -1,0 +1,165 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Evidencias — Folio</title>
+<style>
+@page { size: A4; margin: 16mm; }
+* { box-sizing: border-box; } body { color:#26382f; font: 10pt Arial,sans-serif; margin:0; }
+h1,h2 { color:#233a2d; } h1 { font: bold 30pt Georgia,serif; margin:0 0 8mm; }
+h2 { font: bold 19pt Georgia,serif; margin:0 0 4mm; } p { line-height:1.5; }
+.cover { height:255mm; display:flex; flex-direction:column; justify-content:center; }
+.kicker { color:#a76e51; letter-spacing:.18em; text-transform:uppercase; font-weight:bold; }
+.meta { color:#66756d; } .page { page-break-before:always; }
+img { width:100%; max-height:238mm; object-fit:contain; border:1px solid #ddd; }
+pre { white-space:pre-wrap; word-break:break-word; background:#18231e; color:#d8e6dc; padding:5mm; border-radius:3mm; font:8pt Consolas,monospace; }
+.small pre { font-size:7pt; } .note { color:#617169; font-size:9pt; }
+</style></head><body>
+<section class="cover"><div class="kicker">Backend · sesiones 7 y 8</div><h1>Folio<br>Álbum de fotografías</h1>
+<p>Integración de Angular con API NestJS y PostgreSQL.<br>Autenticación, Swagger, verificaciones y configuración de despliegue.</p>
+<p class="meta">Evidencias locales capturadas el 4 de diciembre de 2026.<br>El despliegue cloud está preparado como Blueprint; los servicios no están publicados.</p></section>
+<section class="page"><h2>Galería conectada</h2><p>Frontend Angular con 20 registros de muestra, etiquetas, calificación, búsqueda y paginación.</p><img src="sesion7-8/galeria.png"></section>
+<section class="page"><h2>Inicio de sesión</h2><p>Formulario Angular conectado al endpoint de autenticación JWT.</p><img src="sesion7-8/login.png"></section>
+<section class="page"><h2>Contrato API</h2><p>Swagger publica las rutas de salud, autenticación y CRUD de fotografías.</p><img src="sesion7-8/swagger.png"></section>
+<section class="page small"><h2>Build y pruebas</h2><h3>Build local</h3><pre>
+&gt; album-angular-integracion@1.0.0 build
+&gt; npm run build --prefix api &amp;&amp; npm run build --prefix web
+
+
+&gt; album-api@0.0.1 build
+&gt; nest build
+
+
+&gt; web@0.0.0 build
+&gt; ng build
+
+&gt; Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-VSGHZPFO.js    | main          | 354.91 kB |                91.33 kB
+styles-AOSG2DL4.css | styles        | 758 bytes |               758 bytes
+
+                    | Initial total | 355.67 kB |                92.09 kB
+
+Application bundle generation complete. [13.161 seconds] - 2026-12-04T19:50:07.609Z
+
+Output location: D:\Workspace\UEES\Semestres\8VO SEMESTRE O2 26\desarrollo-web\Parcial2\album-angular-integracion\web\dist\web
+</pre><h3>Build para Render</h3><pre>
+&gt; web@0.0.0 build:render
+&gt; node scripts/write-runtime-config.mjs &amp;&amp; ng build --configuration production
+
+Angular build configured for https://album-api.example.com/api
+&gt; Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-VSGHZPFO.js    | main          | 354.91 kB |                91.33 kB
+styles-AOSG2DL4.css | styles        | 758 bytes |               758 bytes
+
+                    | Initial total | 355.67 kB |                92.09 kB
+
+Application bundle generation complete. [9.883 seconds] - 2026-12-04T19:59:03.171Z
+
+Output location: D:\Workspace\UEES\Semestres\8VO SEMESTRE O2 26\desarrollo-web\Parcial2\album-angular-integracion\web\dist\web
+</pre><h3>Unitarias</h3><pre>
+&gt; album-angular-integracion@1.0.0 test
+&gt; npm run test --prefix api &amp;&amp; npm run test --prefix web
+
+
+&gt; album-api@0.0.1 test
+&gt; vitest run
+
+
+ RUN  v4.1.12 D:/Workspace/UEES/Semestres/8VO SEMESTRE O2 26/desarrollo-web/Parcial2/album-angular-integracion/api
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:50:20
+   Duration  13.86s (transform 242ms, setup 0ms, import 3.89s, tests 8.26s, environment 0ms)
+
+
+&gt; web@0.0.0 test
+&gt; ng test --watch=false
+
+&gt; Building...
+√ Building...
+Application bundle generation complete. [8.484 seconds] - 2026-12-04T19:50:53.698Z
+
+
+ RUN  v4.1.12 D:/Workspace/UEES/Semestres/8VO SEMESTRE O2 26/desarrollo-web/Parcial2/album-angular-integracion/web
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:50:57
+   Duration  18.87s (transform 430ms, setup 3.20s, import 520ms, tests 660ms, environment 12.85s)
+</pre><h3>E2E</h3><pre>
+&gt; album-angular-integracion@1.0.0 test:e2e
+&gt; npm run test:e2e --prefix api
+
+
+&gt; album-api@0.0.1 test:e2e
+&gt; vitest run --config ./vitest.config.e2e.ts
+
+
+ RUN  v4.1.12 D:/Workspace/UEES/Semestres/8VO SEMESTRE O2 26/desarrollo-web/Parcial2/album-angular-integracion/api
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:51:31
+   Duration  19.11s (transform 1.76s, setup 0ms, import 15.20s, tests 2.57s, environment 1ms)
+</pre></section>
+<section class="page small"><h2>Datos y smoke test</h2><h3>Seed</h3><pre>
+&gt; album-angular-integracion@1.0.0 seed
+&gt; npm run seed --prefix api
+
+
+&gt; album-api@0.0.1 seed
+&gt; npm run build &amp;&amp; node dist/seed.js
+
+
+&gt; album-api@0.0.1 build
+&gt; nest build
+
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] ConfigLoadedModule dependencies initialized +431ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmModule dependencies initialized +1ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] ConfigHostModule dependencies initialized +1ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] ConfigModule dependencies initialized +2ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] JwtModule dependencies initialized +1ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +372ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] UsuariosModule dependencies initialized +2ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] AuthModule dependencies initialized +2ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] FotosModule dependencies initialized +0ms
+Seed completo: 1 administrador, 6 etiquetas y 20 fotos.
+Admin de desarrollo: admin@album.com / Admin12345
+</pre><h3>12 comprobaciones API</h3><pre>OK  health API — HTTP 200, service=album-api
+OK  Swagger disponible — GET /docs HTTP 200
+OK  CORS para Angular — HTTP 200, Access-Control-Allow-Origin=http://localhost:4200
+OK  paginaci&#243;n de fotos — elementos=5, total=20, p&#225;gina=1
+OK  login administrador — HTTP 200, JWT recibido
+OK  bloqueo sin token — POST /fotos HTTP 401
+OK  validaci&#243;n DTO — datos inv&#225;lidos HTTP 400
+OK  crear foto autenticado — HTTP 201, id=22, autor=admin@album.com
+OK  actualizar calificaci&#243;n — HTTP 200, calificaci&#243;n=4.9
+OK  registro sin privilegios — HTTP 201, rol=usuario
+OK  rol admin requerido para borrar — DELETE con usuario normal HTTP 403
+OK  eliminaci&#243;n admin con 204 — DELETE con admin HTTP 204
+</pre></section>
+<section class="page small"><h2>PostgreSQL</h2><p class="note">Consulta real al contenedor local album-angular-postgres.</p><pre>   tabla   | filas
+-----------+-------
+ fotos     |    20
+ etiquetas |     6
+ usuarios  |     1
+(3 rows)
+
+ fotos_etiquetas
+-----------------
+              20
+(1 row)
+</pre><h3>Migración registrada</h3><pre> id |   timestamp   |       name
+----+---------------+-------------------
+  1 | 1796412495311 | Init1796412495311
+(1 row)
+</pre></section>
+</body></html>

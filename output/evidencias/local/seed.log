@@ -1,0 +1,27 @@
+
+> album-angular-integracion@1.0.0 seed
+> npm run seed --prefix api
+
+
+> album-api@0.0.1 seed
+> npm run build && node dist/seed.js
+
+
+> album-api@0.0.1 build
+> nest build
+
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] ConfigLoadedModule dependencies initialized +431ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmModule dependencies initialized +1ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] ConfigHostModule dependencies initialized +1ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] ConfigModule dependencies initialized +2ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] JwtModule dependencies initialized +1ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +372ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] UsuariosModule dependencies initialized +2ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] AuthModule dependencies initialized +2ms
+[Nest] 25884  - 04/12/2026, 2:56:26 p. m.     LOG [InstanceLoader] FotosModule dependencies initialized +0ms
+Seed completo: 1 administrador, 6 etiquetas y 20 fotos.
+Admin de desarrollo: admin@album.com / Admin12345

@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:3101/api
+@adminEmail = admin@album.com
+@adminPassword = Admin12345
+
+### Salud
+GET {{baseUrl}}/health
+
+### Galería paginada con filtros
+GET {{baseUrl}}/fotos?min=0&max=5&q=luz&etiqueta=ciudad&page=1&limit=5&orden=desc
+
+### Inicio de sesión admin
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### Crear foto con etiquetas
+POST {{baseUrl}}/fotos
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.access_token}}
+
+{
+  "titulo": "Atardecer de prueba",
+  "descripcion": "Foto creada desde el archivo de solicitudes HTTP.",
+  "calificacion": 4.7,
+  "ruta": "https://picsum.photos/seed/folio-http/800/600",
+  "etiquetas": ["atardecer", "prueba"]
+}
+
+### Documentación OpenAPI: http://localhost:3101/docs

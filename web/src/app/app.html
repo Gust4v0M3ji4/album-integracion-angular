@@ -1,0 +1,18 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" aria-label="Folio, inicio">
+    <span class="brand-mark">F</span><span>folio<span class="brand-dot">.</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Navegación principal">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Galería</a>
+    @if (auth.authenticated()) {
+      <a routerLink="/fotos/nueva" routerLinkActive="active" class="nav-create">+ Nueva foto</a>
+      <span class="user-chip"><span class="status-dot"></span>{{ auth.usuario()?.nombre }}</span>
+      <button class="link-button" type="button" (click)="auth.logout()">Salir</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Ingresar</a>
+      <a routerLink="/registro" class="nav-create">Crear cuenta</a>
+    }
+  </nav>
+</header>
+<main class="page-shell"><router-outlet /></main>
+<footer class="site-footer"><span>Folio · Álbum de fotografía</span><span>Una colección para mirar con calma</span></footer>
