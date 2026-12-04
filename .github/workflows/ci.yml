@@ -8,6 +8,29 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: album_user
+      DB_PASSWORD: album_password
+      DB_NAME: album
+      JWT_SECRET: ci-only-secret-with-at-least-32-characters
+      ADMIN_EMAIL: admin@album.com
+      ADMIN_PASSWORD: Admin12345
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: album
+          POSTGRES_USER: album_user
+          POSTGRES_PASSWORD: album_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U album_user -d album"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,6 +44,7 @@ jobs:
       - run: npm ci --prefix web
       - run: npm run build --prefix api
       - run: npm test --prefix api
+      - run: npm run seed --prefix api
       - run: npm run test:e2e --prefix api
       - run: npm run build --prefix web
       - run: npm test --prefix web
